@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "name": "primary",
+      "base_url": "https://primary.example.com/v1",
+      "key_env": "PRIMARY_API_KEY",
+      "models": ["gpt-4o-mini"],
+      "priority": 10
+    },
+    {
+      "name": "backup",
+      "base_url": "https://backup.example.com/v1",
+      "key_env": "BACKUP_API_KEY",
+      "models": ["gpt-4o-mini"],
+      "priority": 20
+    }
+  ],
+  "budgets": {}
+}

@@ -1,0 +1,14 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GATEWAY_ADMIN_KEY: ${GATEWAY_ADMIN_KEY:?set a strong admin key}
+      GATEWAY_BOOTSTRAP_KEY: ${GATEWAY_BOOTSTRAP_KEY:-}
+      GATEWAY_DEFAULT_BUDGET: ${GATEWAY_DEFAULT_BUDGET:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./gateway.json:/app/gateway.json:ro
+    restart: unless-stopped

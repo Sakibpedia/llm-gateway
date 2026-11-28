@@ -1,18 +1,29 @@
-"""LLM Gateway — an OpenAI-compatible router for keys you own."""
+"""LLM Gateway — an integrated OpenAI-compatible router, analytics engine and dashboard."""
+
+__version__ = "0.2.0"
 
 from .analytics import Analytics
+from .auth import ClientStore, hash_key
 from .config import Provider, load_config
-from .limits import Budget, TokenBucket
+from .dashboard import render as render_dashboard
+from .limits import Budget, SlidingWindow, TokenBucket
 from .router import Router
-
-__version__ = "0.1.0"
+from .server import Gateway, make_handler
+from .storage import Storage
 
 __all__ = [
     "Analytics",
     "Budget",
+    "ClientStore",
+    "Gateway",
     "Provider",
     "Router",
+    "SlidingWindow",
+    "Storage",
     "TokenBucket",
+    "hash_key",
     "load_config",
+    "make_handler",
+    "render_dashboard",
     "__version__",
 ]

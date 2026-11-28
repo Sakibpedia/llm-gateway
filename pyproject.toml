@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "OpenAI-compatible gateway for LLM keys you own: routing, budgets, failover and analytics. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "S M Nazmuz Sakib" }]
+keywords = ["llm", "gateway", "api-management", "analytics", "routing"]
+
+[project.scripts]
+llm-gateway = "llm_gateway.cli:main"
+
+[tool.setuptools]
+packages = ["llm_gateway"]
